@@ -169,7 +169,7 @@
     '.cw-modal .cw-close-text:hover{color:#fff}',
 
     /* Floating book button */
-    '.cw-book{position:fixed;bottom:24px;right:24px;z-index:9999;background:var(--cw-book);color:#fff!important;font-family:"Montserrat",sans-serif;font-size:15px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;text-decoration:none!important;padding:14px 24px;border-radius:50px;box-shadow:0 4px 14px var(--cw-book-shadow);transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease}',
+    '.cw-book{position:fixed;bottom:24px;right:24px;z-index:9999;background:var(--cw-book);color:#fff!important;font-family:"Montserrat",sans-serif;font-size:15px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;text-decoration:none!important;padding:14px 24px;border-radius:50px;box-shadow:0 4px 14px var(--cw-book-shadow);transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease,bottom .25s ease}',
     '.cw-book:hover{background:var(--cw-book-hover);transform:translateY(-2px);box-shadow:0 6px 18px var(--cw-book-shadow)}',
     '@media (max-width:600px){.cw-book{bottom:16px;right:16px;padding:12px 20px;font-size:13px}}',
 
@@ -354,6 +354,42 @@
     a.rel = 'noopener';
     a.textContent = cfg.text;
     document.body.appendChild(a);
+    avoidFloatingCart(a, cfg.avoid || '#floatingCart');
+  }
+
+  // Squarespace shows a round cart button bottom-right once something is in the cart.
+  // While it's showing, lift the Book button to sit just above it so both can be clicked.
+  function avoidFloatingCart(btn, selector) {
+    var cart = null, timer = null;
+    function update() {
+      cart = cart || document.querySelector(selector);
+      var lift = '';
+      if (cart && !cart.classList.contains('hidden')) {
+        var r = cart.getBoundingClientRect();
+        var cs = getComputedStyle(cart);
+        var showing = r.width > 0 && r.height > 0 && cs.display !== 'none' && cs.visibility !== 'hidden' && +cs.opacity > 0;
+        // only when it sits near the bottom-right corner, where the Book button is
+        if (showing && r.right > window.innerWidth - 200 && r.bottom > window.innerHeight - 200) {
+          lift = Math.round(window.innerHeight - r.top + 12) + 'px';
+        }
+      }
+      btn.style.bottom = lift;
+    }
+    function soon() { update(); clearTimeout(timer); timer = setTimeout(update, 400); }  // again after any fade-in
+    update();
+    window.addEventListener('resize', soon);
+    if (window.MutationObserver) {
+      var watch = function () {
+        cart = document.querySelector(selector);
+        if (cart) new MutationObserver(soon).observe(cart, { attributes: true, attributeFilter: ['class', 'style'] });
+        return !!cart;
+      };
+      if (!watch()) {
+        // the cart button may be added to the page later
+        var mo = new MutationObserver(function () { if (watch()) { mo.disconnect(); soon(); } });
+        mo.observe(document.body, { childList: true, subtree: true });
+      }
+    }
   }
 
   function init() {
