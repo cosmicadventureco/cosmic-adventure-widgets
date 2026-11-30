@@ -71,7 +71,7 @@
         matchText: 'stargazing calendar',
         matchSelector: '#zmc-wrap'   // the Stargazing Calendar's outer box
       },
-      bookButton: { enabled: true, text: 'Book here!', url: 'https://yogainzion.com/book', hideOnPathsContaining: ['/book'] }
+      bookButton: { enabled: true, text: 'Book here!', url: 'https://yogainzion.com/book', hideOnPathsContaining: ['/book', '/shop'] }   // '/shop' also covers product pages (/shop/p/…)
     },
 
     zcl: {
