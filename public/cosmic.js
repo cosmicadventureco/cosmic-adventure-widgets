@@ -89,7 +89,7 @@
     zcl: {
       content: { footer: 'Zion Canyon Light · Zion, Utah' },
       theme: {
-        card: '#34363c', maxWidth: '420px', skyHeight: '104px', skyHeightSmall: '96px',
+        card: '#34363c', maxWidth: '440px', skyHeight: '104px', skyHeightSmall: '96px',
         pad: '32px', titleSize: '21px', dateSize: '17px', shadow: '0 20px 70px rgba(0,0,0,.4)',
         overlay: 'rgba(0,0,0,.55)',
         book: '#2B2B2B', bookHover: '#1a1a1a', bookShadow: 'rgba(0,0,0,.3)'
@@ -100,7 +100,7 @@
         cooldownHours: 24 * 7,
         cooldownStartsWhen: 'closed',
         closeButton: 'text',
-        fit: 'scale',
+        fit: 'scroll',
         ctaText: 'Find out more here!',
         ctaUrl: 'https://www.yogainzion.com/stargazing-in-zion'
       },
