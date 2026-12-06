@@ -318,7 +318,8 @@
       : '<button class="cw-close" type="button" aria-label="Close">&times;</button>';
     overlay.innerHTML = '<div class="cw-scale"><div class="cw-modal" role="dialog" aria-modal="true" aria-label="Upcoming stargazing events">' +
       closeBtn + '<div class="cw-card">' + cardHTML(cfg.ctaText, cfg.ctaUrl) + '</div></div></div>';
-    document.body.appendChild(overlay);
+    // The popup is only added to the page when it's time to show it, and taken off again
+    // after it closes, so some browsers (notably Safari) can't flash it while the page loads.
 
     var scaler = overlay.querySelector('.cw-scale');
     var card = overlay.querySelector('.cw-card');
@@ -338,11 +339,14 @@
       overlay.classList.remove('cw-open');
       document.removeEventListener('keydown', onEsc);
       if (cfg.cooldownStartsWhen === 'closed') storageSet();
+      setTimeout(function () { if (overlay.parentNode) overlay.parentNode.removeChild(overlay); }, 500);  // after the fade-out
     }
     overlay.querySelector('.cw-close').addEventListener('click', close);
     overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
 
     setTimeout(function () {
+      document.body.appendChild(overlay);
+      void overlay.offsetWidth;   // let the browser draw it hidden first, so it fades in
       overlay.classList.add('cw-open');
       document.addEventListener('keydown', onEsc);
       if (cfg.cooldownStartsWhen !== 'closed') storageSet();
