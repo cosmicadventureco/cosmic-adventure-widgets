@@ -50,7 +50,7 @@
   ];
 
   var SHARED = {
-    eyebrow: 'Zion Canyon · 2026',
+    eyebrow: 'Zion National Park',
     title: 'Upcoming Stargazing<br>Events in Zion!',
     callout: "Worried about Stargazing in chilly weather? We'll keep you cozy with Heated Vests &amp; Blankets!",
     subtitle: 'As a certified International Dark Sky Park, Zion has some of the darkest skies in North America. These cosmic events should not be missed!'
