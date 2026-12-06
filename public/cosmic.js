@@ -102,7 +102,7 @@
         closeButton: 'circle',
         fit: 'scroll',
         ctaText: 'Find out more here!',
-        ctaUrl: 'https://www.yogainzion.com/stargazing-in-zion'
+        ctaUrl: 'https://www.zioncanyonlight.com/stargazing'
       },
       inline: {
         ctaText: 'Book your stargazing tour!',
