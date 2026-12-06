@@ -408,20 +408,8 @@
     }
   }
 
-  // Older pages may still have the pasted-in events card (#cosmic-embed, from squarespace/).
-  // Swap it for a live card so it updates with everything else.
-  function replaceOldEmbeds() {
-    Array.prototype.forEach.call(document.querySelectorAll('#cosmic-embed'), function (old) {
-      if (old.closest('[data-cosmic-embed]')) return;
-      var slot = document.createElement('div');
-      slot.setAttribute('data-cosmic-embed', '');
-      old.parentNode.replaceChild(slot, old);
-    });
-  }
-
   function init() {
     injectStyles();
-    replaceOldEmbeds();
     var inline = Array.prototype.slice.call(document.querySelectorAll('[data-cosmic-embed]'));
     renderInline(inline);
     if (!inline.length) setupPopup();
