@@ -99,7 +99,7 @@
         delayMs: 10000,
         cooldownHours: 24 * 7,
         cooldownStartsWhen: 'closed',
-        closeButton: 'text',
+        closeButton: 'circle',
         fit: 'scroll',
         ctaText: 'Find out more here!',
         ctaUrl: 'https://www.yogainzion.com/stargazing-in-zion'
