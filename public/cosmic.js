@@ -106,7 +106,7 @@
       },
       inline: {
         ctaText: 'Book your stargazing tour!',
-        ctaUrl: 'https://yogainzion.com/book',
+        ctaUrl: 'https://www.zioncanyonlight.com/book',
         // Match the width/height of another card when side by side. Finds the card containing
         // matchText, or use matchSelector (a CSS selector) to point at it directly.
         matchText: 'stargazing calendar',
