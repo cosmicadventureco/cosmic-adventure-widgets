@@ -32,19 +32,19 @@
     {
       dates: 'Dec 28 – Jan 12',
       name: 'Quadrantid Meteor Shower',
-      desc: 'One of the strongest showers of the year, with up to 80 meteors per hour at its short, sharp peak. Peak viewing Jan 3 – 4.',
+      desc: 'One of the strongest showers of the year, with up to 80 meteors per hour at its peak. Peak viewing Jan 3 – 4.',
       hideAfter: '2027-01-12'
     },
     {
       dates: 'Jan – May',
       name: 'Orion Constellation + Nebula',
-      desc: "Winter's brightest constellation, with the Orion Nebula (a glowing star nursery 1,300 light-years away) visible in Orion's sword.",
+      desc: "Winter's brightest constellation, with the Orion Nebula — a stunning star nursery 1,300 light-years away — visible in Orion's sword.",
       hideAfter: '2027-05-31'
     },
     {
       dates: 'Feb 10 – April 10',
       name: 'Saturn + Jupiter + Mars',
-      desc: 'Jupiter and Mars are at their biggest and brightest of the year in February, with Saturn low in the west just after sunset.',
+      desc: 'Jupiter and Mars are at their biggest and brightest of the year, with Saturn low in the west just after sunset.',
       hideAfter: '2027-04-10'
     }
   ];
