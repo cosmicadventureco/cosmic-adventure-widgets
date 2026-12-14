@@ -251,7 +251,7 @@
         (CONTENT.callout ? '<p class="cw-callout">' + CONTENT.callout + '</p>' : '') +
         (CONTENT.subtitle ? '<p class="cw-subtitle">' + CONTENT.subtitle + '</p>' : '') +
         (events ? '<ul class="cw-events">' + events + '</ul>' : '') +
-        '<a class="cw-cta" href="' + ctaUrl + '" target="_blank" rel="noopener">' + ctaText + '</a>' +
+        '<a class="cw-cta" href="' + ctaUrl + '">' + ctaText + '</a>' +
         (CONTENT.footer ? '<p class="cw-footer">' + CONTENT.footer + '</p>' : '') +
       '</div>';
   }
@@ -366,8 +366,6 @@
     var a = document.createElement('a');
     a.className = 'cw-book';
     a.href = cfg.url;
-    a.target = '_blank';
-    a.rel = 'noopener';
     a.textContent = cfg.text;
     document.body.appendChild(a);
     avoidFloatingCart(a, cfg.avoid || '#floatingCart');
