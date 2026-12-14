@@ -36,10 +36,10 @@
       hideAfter: '2027-01-12'
     },
     {
-      dates: 'Jan – May',
+      dates: 'Jan – April',
       name: 'Orion Constellation + Nebula',
       desc: "Winter's brightest constellation, with the Orion Nebula — a stunning star nursery 1,300 light-years away — visible in Orion's sword.",
-      hideAfter: '2027-05-31'
+      hideAfter: '2027-04-30'
     },
     {
       dates: 'Feb 10 – April 10',
